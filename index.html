@@ -172,6 +172,41 @@ body{font-family:var(--font-body);background:var(--surface);color:var(--ink);min
 .kpi-card:nth-child(1){animation-delay:.05s}.kpi-card:nth-child(2){animation-delay:.1s}
 .kpi-card:nth-child(3){animation-delay:.15s}.kpi-card:nth-child(4){animation-delay:.2s}
 .kpi-card:nth-child(5){animation-delay:.25s}
+
+/* LAYOUT HELPERS */
+.ar-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px}
+.cd-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.grid-3>*,.grid-bottom>*,.ar-grid>*{min-width:0} /* lets charts shrink with the screen */
+.table-scroll{overflow-x:auto}
+
+/* TABLET */
+@media (max-width:1000px){
+  .kpi-strip{grid-template-columns:repeat(3,1fr)}
+  .grid-3,.grid-bottom,.ar-grid{grid-template-columns:1fr}
+}
+
+/* PHONE */
+@media (max-width:640px){
+  .header{height:auto;min-height:60px;padding:10px 16px;gap:12px}
+  .header>div:first-child{gap:2px !important;flex-direction:column;align-items:flex-start !important}
+  .hotel-name{font-size:10px}
+  .header-right>div:last-child{display:none}
+  .live-badge{white-space:nowrap}
+  .nav-bar,.period-bar{padding:0 8px;overflow-x:auto}
+  .nav-btn,.period-btn{white-space:nowrap;flex-shrink:0;padding:14px 12px}
+  .period-sep{flex-shrink:0}
+  .main{padding:16px}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .kpi-card{padding:16px 14px}
+  .kpi-card:last-child{grid-column:1/-1}
+  .kpi-val{font-size:24px}
+  .ai-insights{grid-template-columns:1fr}
+  .cd-metrics{grid-template-columns:1fr 1fr}
+  .panel{padding:18px 16px}
+  .panel-title{gap:10px}
+  .client-toolbar{flex-wrap:wrap;gap:10px}
+  .client-head,.client-row,.inv-head,.inv-row{min-width:620px}
+}
 </style>
 </head>
 <body>
@@ -296,13 +331,13 @@ body{font-family:var(--font-body);background:var(--surface);color:var(--ink);min
         <button onclick="document.getElementById('client-detail').classList.remove('visible')" style="font-size:11px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;color:var(--ink3)">Close</button>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px" id="cd-metrics"></div>
+    <div class="cd-metrics" id="cd-metrics"></div>
     <div style="font-size:12px;color:var(--ink2);line-height:1.7;background:var(--surface);padding:12px 14px;border-radius:8px" id="cd-ai-note"></div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px">
+  <div class="ar-grid">
     <div class="panel" style="padding:0;overflow:hidden">
-      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <div class="client-toolbar" style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
         <span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Corporate client register</span>
         <div style="display:flex;gap:5px">
           <button class="risk-filter active" onclick="filterRisk('all',this)">All</button>
@@ -311,10 +346,12 @@ body{font-family:var(--font-body);background:var(--surface);color:var(--ink);min
           <button class="risk-filter" onclick="filterRisk('green',this)">Green</button>
         </div>
       </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Corporate client register">
       <div class="client-head">
         <span>Client</span><span>Outstanding</span><span>Days overdue</span><span>Avg pay time</span><span>Risk class</span><span>Last payment</span>
       </div>
       <div id="client-table-body"></div>
+      </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
       <div class="panel">
@@ -330,8 +367,10 @@ body{font-family:var(--font-body);background:var(--surface);color:var(--ink);min
 
   <div class="panel" style="margin-bottom:16px">
     <div class="panel-title">Outstanding invoices — overdue first <span class="panel-badge badge-coral">Action required</span></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Outstanding invoices">
     <div class="inv-head"><span>Client / invoice</span><span>Issued</span><span>Due date</span><span>Amount</span><span>Days late</span><span>Action</span></div>
     <div id="invoice-list"></div>
+    </div>
   </div>
 
   <div class="watermark">Powered by <span>HotelIQ</span> · AI hotel intelligence by YookuInc · Demo build · hoteliq.yookusinc.com</div>
